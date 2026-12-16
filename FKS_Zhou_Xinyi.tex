@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Furedi--Kahn--Seymour conjecture at rank four and for two edge sizes},
+  pdfauthor={Zhou Xinyi}
+}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\heading}[1]{\subsection*{#1}}
+\newcommand{\chaptertitle}[1]{\section*{#1}}
+\title{The F\"uredi--Kahn--Seymour conjecture at rank four and for two edge sizes}
+\author{Zhou Xinyi\\[3pt]\normalsize Nanjing University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+We study the edge-dependent integrality bound for weighted hypergraph matching. A hypothetical minimal counterexample yields a distribution on optimal matchings. Counting opportunities to replace one selected edge by two disjoint edges gives an inequality involving three edge classes. We use it to prove the bound for rank at most four and several families of two edge sizes, including every pair differing by two. Some finite inequalities in the proof are verified by exact rational arithmetic. These results leave the unrestricted conjecture unresolved.
+
+\end{abstract}
+
+\chaptertitle{1\enspace Results}
+Let $H=(V,E)$ be a finite hypergraph with nonempty edges. A matching consists of pairwise disjoint edges. Write $\mathcal M(H)$ for the convex hull of matching incidence vectors and $\mathcal F(H)$ for the set of vectors $x\ge0$ satisfying $\sum_{e\ni v}x_e\le1$ at every vertex. Put
+
+\begin{equation*}
+g_j=\frac{j}{j^2-j+1},\qquad z_e=g_{|e|}x_e.\tag{1}
+\end{equation*}
+The conjecture of F\"uredi, Kahn and Seymour [1] in its marginal formulation [2] asserts that $z\in\mathcal M(H)$ for every $x\in\mathcal F(H)$. With these marginals a random matching has expected adjusted weight $\sum_e w_ex_e$. For every nonnegative weight vector $w$ this yields a matching $M$ with
+
+\begin{equation*}
+\sum_{e\in M}\left(|e|-1+\frac1{|e|}\right)w_e\ \ge\ \max_{x\in\mathcal F(H)}\sum_{e\in E}w_ex_e.\tag{2}
+\end{equation*}
+\heading{Theorem 1.1}
+For each $x\in\mathcal F(H)$, the vector in (1) belongs to $\mathcal M(H)$ if the rank $\max_e |e|$ is at most four.
+
+\heading{Theorem 1.2}
+Suppose every edge has size $k$ or $\ell$, where $2\le k<\ell$. Put $\Delta=\ell-k$. The same conclusion holds if at least one of the following conditions is satisfied.
+
+\begin{equation*}
+k\le4,\quad \Delta\le2,\quad k\ge\max\{6,\Delta^2\},\quad \ell\ge k^2-k+2.\tag{3}
+\end{equation*}
+The uniform case is due to F\"uredi, Kahn and Seymour [1]. Bansal and Harris [2, Theorems 2.5 and 3.4] proved the rank-three case and obtained a coefficient $1/(k+1/k)$ for the larger size in the adjacent case while keeping $g_k$ for the smaller size. Here the larger coefficient is $g_{k+1}$. We prove a vertex counting bound in Section 5 and use exchanges for the remaining cases. The two theorems concern the original conjecture. The proofs using exchanges do not establish the stronger local assertion [2, Conjecture 2.4].
+
+\chaptertitle{2\enspace Optimal matchings in a minimal counterexample}
+Fix any of the classes under consideration. Each is closed under deleting edges. Suppose the inclusion fails, and choose a counterexample with as few edges as possible. By convexity we may take $x$ to be an extreme point of $\mathcal F(H)$. All coordinates are positive, since otherwise we can delete a zero coordinate and extend a matching distribution by zero.
+
+\heading{Lemma 2.1\enspace Tight rows}
+For any $I\subseteq E$, at least $|I|$ tight vertex constraints meet $I$. In particular
+
+\begin{equation*}
+S:=\sum_{e\in E}(|e|x_e-1)=\sum_{v\in V}\sum_{e\ni v}x_e-|E|\ \ge0.\tag{4}
+\end{equation*}
+If fewer rows met $I$, a nonzero perturbation supported on $I$ would vanish on all tight rows. Small perturbations of both signs would preserve feasibility, contradicting extremality. Summing the loads of the tight vertices for $I=E$ gives (4). This is the rank argument in [2, Proposition 2.8].
+
+\heading{Lemma 2.2\enspace Positive supporting weights}
+There exist $0<\rho<1$ and strictly positive weights $C_e$ such that a random maximum-$C$ matching $M$ has marginals $\rho z$.
+
+Take $\rho$ maximal with $\rho z\in\mathcal M(H)$. It is positive because the empty and one-edge matchings span a simplex. At this boundary point choose a nonzero supporting vector $C$ oriented towards maximization. Downward closure and positivity of $\rho z$ imply $C\ge0$. If its support were a proper subset $I$, minimality would give a distribution with marginals $z|_I$ on $I$. Extended by zero, this would have expected weight $C\cdot z>\rho C\cdot z$, a contradiction. Every matching used with positive probability in a convex representation of $\rho z$ attains the supporting maximum.
+
+\heading{Neighborhood excess}
+Let $N[e]=\{f\in E:f\cap e\ne\varnothing\}$ include $e$ itself. Put $B_e=|M\cap N[e]|$ and $\delta_e=\sum_{f\in N[e]}z_f-1$. Optimality implies $B_e\ge1$. Consequently
+
+\begin{equation*}
+0\le\mathbb E(B_e-1)=\rho\delta_e-(1-\rho)<\rho\delta_e.\tag{5}
+\end{equation*}
+In particular $\delta_e>0$, and singleton edges are impossible by the vertex capacity. For $L_v=\sum_{f\ni v}z_f$ and $j=|e|$, counting intersections at vertices gives
+
+\begin{equation*}
+0<\delta_e\le\sum_{v\in e}L_v-(j-1)g_jx_e-1.\tag{6}
+\end{equation*}
+Multiple intersections only increase this upper bound. If all edges have size $j\ge2$, it gives $jx_e<1$ for every edge, contradicting (4).
+
+\chaptertitle{3\enspace An exchange inequality}
+Let $\mathcal E,\mathcal F,\mathcal G$ be three edge classes, with $\mathcal E$ disjoint from the other two. We allow $\mathcal F=\mathcal G$. For $f\in\mathcal F$ let
+
+\begin{equation*}
+J_f=\max_{\substack{e\in\mathcal E\cap N[f]\\ \delta_f<z_e}}(z_f-\delta_e)_+\sum_{g\in\mathcal G\cap(N[f]\setminus N[e])}z_g,\tag{7}
+\end{equation*}
+where $r_+=\max(r,0)$ and the empty maximum is zero.
+
+\heading{Lemma 3.1\enspace Exchange inequality}
+If $\mathcal G$ is nonempty, then
+
+\begin{equation*}
+\sum_{f\in\mathcal F}J_f<2\sum_{g\in\mathcal G}z_g\delta_g.\tag{8}
+\end{equation*}
+For each eligible $f$ fix one maximizing edge $e=e(f)$ before sampling $M$. Since $\Pr(B_f\ge2)<\rho\delta_f<\rho z_e$, some optimal matching contains $e$ with $B_f=1$. Replacing $e$ by $f$ gives $C_e\ge C_f$.
+
+Consider the event $D_f=\{f\in M,\ B_e=1\}$. By (5) it has probability at least $\rho(z_f-\delta_e)_+$. For every $g$ in the sum in (7), the edges $e,g$ are disjoint. On $D_f$ one must have $B_g\ge2$. Otherwise deleting $f$ and adding $e,g$ increases the weight by $C_e+C_g-C_f>0$.
+
+For fixed $g$, the number of events $D_f$ occurring with $g$ in that sum is at most $B_g$, and zero if $B_g=1$. It is therefore at most $2(B_g-1)$. Multiply by $z_g$, take expectations and sum over $g$. Equation (5) gives $\rho\sum_f J_f\le2\sum_g z_g\mathbb E(B_g-1)<2\rho\sum_g z_g\delta_g$, as required.
+
+\heading{How the inequality is used}
+Suppose $\mathcal G$ consists of edges of size $l$ and $q=g_l$. Write $P_g=lx_g-1$ and assume that $\delta_g\le (l-1)q(R_g-P_g)/l$, where $R_g=\sum_{v\in g}u_v$ and $u_v\ge0$. For $0<\beta<1$ put $K=\beta l^2/(2(l-1)q^2)$. Since $z_g=q(1+P_g)/l$, (8) implies
+
+\begin{equation*}
+\resizebox{.90\linewidth}{!}{$\displaystyle \sum_{g\in\mathcal G}P_g<\sum_{g\in\mathcal G}\big[\beta(1+P_g)R_g+P_g(1-\beta-\beta P_g)\big]-K\sum_{f\in\mathcal F}J_f.$}\tag{9}
+\end{equation*}
+Indeed, add $2K\sum_g z_g\delta_g-K\sum_f J_f>0$ and use the upper bound for each $\delta_g$. If $\mathcal G$ is empty, (9) holds with equality.
+
+\chaptertitle{4\enspace Rank four}
+Use $\mathcal E,\mathcal F,\mathcal G$ for edges of sizes $2,3,4$, respectively. At a vertex let $a,b$ denote the sums of $x$ on the incident 2- and 3-edges. Put $c=1-a-b$, so $c$ includes all unused capacity. Let $d,n$ count the incident 2- and 3-edges. Define
+
+\begin{equation*}
+T=\frac57 b+\frac{14}{13}c,\qquad U=\frac56 a-\frac{11}{26}c,\qquad h=\frac{14}{9}a+\frac{11}{21}b.\tag{10}
+\end{equation*}
+Using $L_v\le 2a/3+3b/7+4c/13$ in (6) gives
+
+\begin{equation*}
+\begin{aligned}\delta_e&\le (1-2x_e-\textstyle\sum_{v\in e}T_v)/3 &&(e\in\mathcal E),\\ \delta_f&\le (2/7)(1-3x_f+\textstyle\sum_{v\in f}U_v) &&(f\in\mathcal F),\\ \delta_g&\le (3/13)(R_g-P_g) &&(g\in\mathcal G),\end{aligned}\tag{11}
+\end{equation*}
+where $R_g=\sum_{v\in g}h_v$ and $P_g=4x_g-1$.
+
+\heading{4.1\enspace The contribution from 4-edges}
+Use (9) with $\beta=1/3$, so $K=169/18$. At a vertex the first term contributes at most $4ch/3$. Discard nonpositive values of the second term. For $0<P_g<2$ distribute $P_g(2-P_g)/3$ in proportions $h_v/R_g$. The share at $v$ is at most $w(2-w)/3$ with $w=\min(1,h_v,P_g)$. Indeed $R_g\ge\max(h_v,P_g)$, and if both quantities exceed one, $P_g(2-P_g)\le1$.
+
+If $m$ such edges meet $v$, then $m\le3$ and $\sum P_g\le4c-m$ over them. Since $w(2-w)$ is concave and increasing on $[0,1]$, the resulting bound is
+
+\begin{equation*}
+F(c,h)=\frac{4ch}{3}+\max_{\substack{1\le m\le3\\ m\le4c}}\frac{m u_m(2-u_m)}3,\qquad u_m=\min(1,h,4c/m-1).\tag{12}
+\end{equation*}
+Include zero in the maximum. Thus $\sum_g P_g\le\sum_v F(c_v,h_v)-K\sum_f J_f$.
+
+\heading{4.2\enspace Vertices incident to 2-edges}
+Call these vertices $X$ and the others $Y$. At each $X$ vertex put $\pi=57/100$ if $d=1$ and $U<0$, and $\pi=5d/7$ otherwise. We use the bound
+
+\begin{equation*}
+dT-F(c,h)\ge b\pi.\tag{13}
+\end{equation*}
+For $d\ge2$ it suffices that $F(c,14(1-c)/9)\le28c/13$. For $d=1$ we have $x_e=a$, and (11) gives $a<2/9-11c/39$, hence $c<26/33$. At fixed $c$ this upper bound on $a$ gives upper bounds on $h,U$ and a lower bound on $b$.
+
+For $c\le1/4$, $F=4ch/3$. If $d\ge2$ use $h\le14/9$ and $56/27<28/13$. If $d=1$ use $h\le11/21+(14/9-11/21)2/9<21/26$. For larger $c$, the rational interval checks \texttt{x1} and \texttt{x2} in Section 9 prove (13). In the first check a positive excess $F-14c/13$ is allowed only when $U<0$ and the excess is at most $(5/7-57/100)b$.
+
+\heading{4.3\enspace Vertices without 2-edges}
+At a $Y$ vertex put $B=11(1-b)/26=-U$ and $B'=\min(B,21/100)$. If $n=0$ then $F=0$. For each incident 3-edge with $y=x_f$ assign
+
+\begin{equation*}
+H_v(y)=\begin{cases} F(c,h)& n=1,\\ B'+(3y-1+B')_+/4 & n\ge2,\ b\le3/4,\\ B' & n\ge2,\ b>3/4.\end{cases}\tag{14}
+\end{equation*}
+We claim $\sum_{f\ni v,\ |f|=3}H_v(x_f)\ge F(c,h)$. For $b\ge3/4$, $F\le44(1-b)/63\le2B'$. For $b\le3/4$ the check \texttt{ymany} gives
+
+\begin{equation*}
+F\le\min\{3B',\ 2B'+(3b-2(1-B'))_+/4\}.\tag{15}
+\end{equation*}
+The first term suffices when $n\ge3$. The second suffices for $n=2$ since the sum of positive parts dominates the positive part of the sum.
+
+Summing (11) for 2-edges gives $\sum_e(2x_e-1)\le-\sum_{v\in X}d_vT_v$, strictly when this class is nonempty. Since $b$ is the incident 3-edge mass, (13) and (14) reduce the desired contradiction to the following inequality for every 3-edge $f$.
+
+\begin{equation*}
+3y-1+\sum_{v\in f\cap Y} H_v(y)-y\sum_{v\in f\cap X}\pi_v\ \le\ \frac{169}{18}J_f.\tag{16}
+\end{equation*}
+\heading{4.4\enspace Three-edge inequalities}
+By (11), $3y-1+\sum_Y B<\sum_X U$, where sums here run over vertices of $f$. If all vertices are in $Y$, then $H_v\le B_v$. Indeed $3y-1+B_v<0$ makes the positive part vanish in (14). If $n=1$, then $b=y<15/67$ by the same inequality, and \texttt{y1} gives $F\le B$. Thus (16) is strict in this case.
+
+If two or three vertices lie in $X$, use the following lower bounds on $\pi$ and upper bounds on $U$ in the check \texttt{without\_exchange}. For $d=1,U<0$ use $(57/100,0)$. For $d=1,U\ge0$ use $(5/7,5/27)$. For $d\ge2$ use $(10/7,5(1-y)/6)$ since $a\le1-y$. The check proves (16) with zero on the right. The same test applies to a unique $X$ vertex of degree $d\ge4$, with lower bound $20/7$ for $\pi$.
+
+\heading{4.5\enspace A single low-degree vertex in X}
+Suppose $f$ has a unique $X$ vertex $v$ with $1\le d\le3$. Retain its value $a$. Choose a 2-edge $e$ through $v$ of largest mass, so $x_e\ge a/d$. Write $W=\sum_Y b$. Equation (11) implies
+
+\begin{equation*}
+\begin{aligned}\delta_e&\le D=\tfrac13\left(1-2a/d-5(1-a)/7\right),\\ \delta_f&\le E=\tfrac27\left(1-3y+5a/6-\textstyle\sum_Y B\right).\end{aligned}\tag{17}
+\end{equation*}
+The total $z$-mass of 4-edges in $N[f]\setminus N[e]$ is at least
+
+\begin{equation*}
+M_0=1-\frac{2a}{3}-\frac37(1-a+W-2y)-\frac27\left(1-2a/d-5(1-a)/7\right).\tag{18}
+\end{equation*}
+To see this, start with $\sum_{i\in N[f]}z_i>1$. The 2- and 3-edges there contribute at most $2a/3+3(b_v+W-2y)/7$, subtracting two extra copies of $f$. The 4-edges meeting $e$ contribute at most $(4/13)\sum_{u\in e}c_u$. By (11) this is at most $(2/7)(1-2a/d-5b_v/7)$. In the sum of these two deductions the coefficient of $b_v$ is $11/49>0$, so $b_v$ may be replaced by $1-a$.
+
+If $E<2a/(3d)$, the pair is eligible in (7) and
+
+\begin{equation*}
+J_f\ge (M_0)_+(3y/7-D)_+.\tag{19}
+\end{equation*}
+Otherwise we use $J_f\ge0$. The check \texttt{with\_exchange} proves (16) on this domain with the weaker price $57/100$ for all $d=1$. It uses only $0\le y\le1$, $0\le a\le1-y$, the extra bound $a\le2/9$ for $d=1$, and the constraints on the two $Y$ vertices described in Section 9.
+
+\heading{Conclusion of Theorem 1.1}
+Summing (16) cancels the exchange term in the 4-edge bound. We obtain $S<0$. The strict inequality comes from the 2-edges when present, from the all-$Y$ case of (16) if only 3- and 4-edges occur, and from (6) in the uniform case. This contradicts (4).
+
+\chaptertitle{5\enspace Two edge sizes}
+Write $p=g_k$, $q=g_\ell$ and put
+
+\begin{equation*}
+G=\frac{k(p-q)}{(k-1)p},\qquad h=\frac{\ell(p-q)}{(\ell-1)q}.\tag{20}
+\end{equation*}
+For each vertex let $d$ count the short edges of size $k$, let $A$ be their total mass, and set $t=1-A$, $u=hA$. Both classes may be assumed nonempty by Section 2.
+
+\heading{5.1\enspace Local estimates and a direct criterion}
+Write $E_k$ for the short edges. For a short edge $e$ and long edge $f$ put
+
+\begin{equation*}
+y_e=1-kx_e,\quad \mu_e=y_e-G\sum_{v\in e}t_v,\quad P_f=\ell x_f-1,\quad R_f=\sum_{v\in f}u_v.\tag{21}
+\end{equation*}
+Since $L_v\le pA_v+qt_v$, (6) gives
+
+\begin{equation*}
+0<\delta_e\le\frac{(k-1)p}{k}\mu_e,\qquad 0<\delta_f\le\frac{(\ell-1)q}{\ell}(R_f-P_f).\tag{22}
+\end{equation*}
+In particular $kA<d(1-Gt)$ wherever $d>0$. Summing the short-edge inequalities and using Lemma 2.1 on that class gives, for $X=\{v:d_v>0\}$,
+
+\begin{equation*}
+\sum_X Gdt<\sum_{|e|=k} y_e=|E_k|-\sum_X A\le\sum_X t.\tag{23}
+\end{equation*}
+Thus $G\ge1$ is impossible. This deals with $\ell\ge k^2-k+2$, since
+
+\begin{equation*}
+1-G=\frac{\ell(k^2-k+2-\ell)-1}{(k-1)(\ell^2-\ell+1)}.
+\end{equation*}
+For any $\tau\ge0$ we may use $D_dt$ in place of $Gdt$ on $X$, where $D_d=(1+\tau)Gd-\tau$. Its sum is at most the first quantity in (23). Vertices outside $X$ contribute zero.
+
+Distribute $(P_f)_+$ among the vertices of $f$ in proportion to $u_v$ when $P_f>0$. Since $R_f>P_f$, each share is at most both $u_v$ and $P_f$. Writing $m$ for the number of incident long edges with $P_f>0$ yields an upper bound per vertex of
+
+\begin{equation*}
+\min(mhA,\ell t-m).\tag{24}
+\end{equation*}
+For $m>0$ divide by $t>0$ and put $s=A/t$. The result is bounded by $h(\ell-m)/(1+h)$, by intersecting the increasing and decreasing affine functions of $s$. For $d<k$, $(k-d)s\le d(1-G)$ gives a second bound. Thus it suffices for $1\le d\le k$ and $1\le m<\ell$ to have
+
+\begin{equation*}
+D_d\ge\min\left(\frac{mhd(1-G)}{k-d},\frac{h(\ell-m)}{1+h}\right),\tag{25}
+\end{equation*}
+omitting the first term at $d=k$. For $d>k$ use monotonicity of $D_d$. The case $m=0$ is immediate when $D_d\ge0$.
+
+\heading{5.2\enspace Adjacent sizes}
+For $\ell=k+1$ take $\tau=0$. Direct substitution gives $h(1-G)/G=1-2/(k^2-k+1)<1$. If $m\le k-d$ use the first term in (25). If $m\ge\ell-d$ use the second, since $h/(1+h)\le G$. The two cases exhaust all integers $m$.
+
+\heading{5.3\enspace Six small pairs}
+For the following pairs, (25) also holds. The last row gives the minimum of the left side minus the right side of (25), taken over its indicated integer ranges. The function \texttt{small\_table} computes these fractions directly.
+
+\begin{equation*}
+\begin{array}{c|rrrrrr}(k,\ell)&(3,5)&(3,6)&(3,7)&(4,11)&(4,12)&(4,13)\\ \hline \tau&0&1&1&2&2&2\\ \mathrm{minimum}&0&\frac{139}{2666}&\frac{139}{301}&\frac{638}{47841}&\frac{4222}{15561}&\frac{1273}{2041}\end{array}
+\end{equation*}
+\chaptertitle{6\enspace Exchanges for two edge sizes}
+Take $\mathcal E$ to be the short edges and $\mathcal F=\mathcal G$ the long edges. Apply (9) with $l=\ell$. For a long edge write $P=P_f$, $R=R_f$ and set
+
+\begin{equation*}
+\Phi(P)=P(1-\beta-\beta P),\qquad K=\frac{\beta\ell^2}{2(\ell-1)q^2}.\tag{26}
+\end{equation*}
+The sum of the long-edge contributions is strictly less than the sum, over vertices, of
+
+\begin{equation*}
+Q_v=\ell\beta u t+\sum_{f\ni v,\ P_f>0}\frac{u}{R_f}\,[\Phi(P_f)-KJ_f]_+.\tag{27}
+\end{equation*}
+Indeed, the first term of (9) uses at most $\ell\beta ut$ at $v$. If $P\le0$ then $\Phi(P)\le0$. For $P>0$ we have $R>P$, so the proportions $u_v/R$ sum to one. The simple bound $\Phi(P)\le(1-\beta)(1+P)R$ gives $Q_v\le\ell hAt$. In particular $Q_v=0$ when $A=0$ or $t=0$.
+
+\heading{Lemma 6.1\enspace A lower bound for the exchange term}
+Let $e,f$ be incident short and long edges. The total $z$-mass of long edges in $N[f]\setminus N[e]$ is at least
+
+\begin{equation*}
+1-pR_f/h-qy_e/G.\tag{28}
+\end{equation*}
+The closed neighborhood of $f$ has mass greater than one. Its short edges have total mass at most $p\sum_{v\in f} A_v=pR_f/h$. Long edges meeting $e$ have total mass at most $q\sum_{v\in e} t_v\le qy_e/G$ by (21) and (22). Subtracting the two bounds proves (28).
+
+In particular, whenever $\delta_f<z_e$, (7) implies
+
+\begin{equation*}
+J_f\ge\big(q(1+P_f)/\ell-\delta_e\big)_+\big(1-pR_f/h-qy_e/G\big)_+.\tag{29}
+\end{equation*}
+In Section 7 we use the slack $\mu_e$ of the short edges. In Section 8 we use the adjusted coefficient $D_d$ from (23). These arguments are independent.
+
+\chaptertitle{7\enspace A range of nearby sizes}
+\heading{Proposition 7.1}
+Suppose $\Delta=\ell-k\ge2$ and $k\ge\max(6,\Delta^2)$. Then the conclusion of Theorem 1.2 holds.
+
+Put $a=\Delta/k$, $\alpha=kG/(\ell h)$ and $\beta=(1-\Delta^2/\ell)/(1+a)^2$. We have $0<a\le1/3$, since $\Delta=2$ requires $k\ge6$ and $\Delta\ge3$ gives $a\le1/\Delta$. We will use
+
+\begin{equation*}
+0<\beta<(1+a)^{-2}<\alpha<1,\qquad q/G<1/\Delta,\qquad p/h<1/\Delta.\tag{30}
+\end{equation*}
+Indeed $G/h=(k+1/(k-1))/(\ell+1/(\ell-1))$ lies strictly between $k/\ell$ and one. Also $G=\Delta(k\ell-1)/((k-1)(\ell^2-\ell+1))$, and $h=\Delta(k\ell-1)/((\ell-1)(k^2-k+1))$.
+
+\heading{7.1\enspace Allocating the short-edge slack}
+At a vertex with $At>0$ write $Y=1-kA/d$. This is the mean of $y_e$ over its short edges and is positive. In addition to $Gdt$, allocate to this vertex the amount
+
+\begin{equation*}
+\sum_{e\ni v,\ |e|=k}\frac{\mu_e t}{\sum_{w\in e}t_w}=Gt\sum_{e\ni v,\ |e|=k}\frac{\mu_e}{y_e-\mu_e}.\tag{31}
+\end{equation*}
+If the denominator $\sum_{w\in e}t_w$ vanishes there is no allocation from that edge. By (21) the sum of these amounts and the terms $Gdt$ is at most $\sum_{|e|=k}y_e$. It suffices to cover (27) at each such vertex, since $Q_v=0$ if $At=0$ and the bound leading to (27) is strict.
+
+The crude bound $\ell hAt=Gdt(1-Y)/\alpha$ suffices if $Y\ge1-\alpha$. Assume $Y<1-\alpha<7/16$ and call an incident short edge good if $y_e\le2Y$. Put $\mu_0=(1-\sqrt\alpha)^2$. We have
+
+\begin{equation*}
+\mu_0\le\Delta^2/\ell^2\le k/\ell^2\le kq/((k-1)p\ell).\tag{32}
+\end{equation*}
+The last inequality uses $(k-1)p<1<\ell q$.
+
+If every good edge has $\mu_e\ge\mu_0$, then $Y>\mu_0$, since some $y_e\le Y$ and $y_e>\mu_e$ here. On good edges the ratio in (31) is at least $\mu_0/(y_e-\mu_0)$. The tangent line to this convex function at $Y$ has value $\mu_0(2Y-\mu_0-y_e)/(Y-\mu_0)^2$. It is nonpositive on every other edge. Averaging the line, (31) is at least $Gdt\,\mu_0/(Y-\mu_0)$. This covers the difference because $\mu_0\ge Y(1-\alpha/(1-Y))$, equivalent to $(1-Y-\sqrt\alpha)^2\ge0$.
+
+\heading{7.2\enspace One good edge of small slack}
+Otherwise fix a good edge $e$ with $\mu_e<\mu_0$. By (22) and (32), $\delta_e\le q/\ell$. Write
+
+\begin{equation*}
+T=\alpha/(1-Y),\qquad C_0=(1+a)(1-2Y)/k.\tag{33}
+\end{equation*}
+Here $\beta<T<1$ and $0<C_0\le2/9$. For every incident long edge $f$ with $P>0$ we prove
+
+\begin{equation*}
+\Phi(P)-KJ_f\le(T-\beta)(1+P)R.\tag{34}
+\end{equation*}
+This gives $Q_v\le\ell T u t=Gdt$ upon summation. For $P\ge1/T-1$, (34) follows from $R\ge P$. For $R\ge P+C_0$ it suffices that
+
+\begin{equation*}
+\frac{P}{1+P}-TP\le(1-\sqrt T)^2\le(T-\beta)C_0.\tag{35}
+\end{equation*}
+The first inequality follows by maximizing the left side over $P\ge0$. For the second, $\sqrt{1-Y}\le1-Y/2$ and $a\le1/3$ yield
+
+\begin{equation*}
+\frac1{\sqrt T}-1\le(1+a)\sqrt{1-Y}-1\le a(1-2Y).
+\end{equation*}
+Moreover $(1-\beta/T)(1+a)\ge\Delta^2/k$, by (30). Squaring the preceding bound and using $(1-2Y)^2\le1-2Y$ gives (35).
+
+It remains to treat $P<1/T-1$ and $R<P+C_0$. Since $x_e\ge(1-2Y)/k$ and $kp>1>(\ell-1)q$, we have $C_0\le\ell x_e/k<\ell p x_e/((\ell-1)q)$, so $\delta_f<z_e$. The second factor in (29) is bounded below by
+
+\begin{equation*}
+M=1-\frac{7/8+2/9}{\Delta}>0.\tag{36}
+\end{equation*}
+Indeed (30) applies, $y_e\le2Y$, and $2Y+1/T-1\le2(1-\alpha)<7/8$ since $1/2<\alpha<1$ and $Y<1-\alpha$. The first factor in (29) is at least $qP/\ell$. Hence $KJ_f\ge\beta\ell MP/2$, using $(\ell-1)q<1$.
+
+We have $(\ell-\Delta^2)M\ge2a(2+a)$. The right side is at most $14/9$. For $\Delta=2$ the left side is at least $4(1-(7/8+2/9)/2)$, and for $\Delta\ge3$ it is at least $3-(7/8+2/9)$. Consequently $\beta\ell M/2\ge1-(1+a)^{-2}\ge1-T$. This proves (34), since the excess on replacing $R$ by $P$ is $(1-T)P-TP^2$. The choice of $e$ may depend on the vertex because (7) is a maximum and (27) distributes each corrected term only once. The two cases of Section 7 now give $S<0$, proving the proposition.
+
+\chaptertitle{8\enspace The remaining finite pair tests}
+To complete Theorem 1.2 we need the six pairs in the table. The column $\ell\beta$ specifies $\beta$ in (26). Counts are the numbers of terminal intervals accepted by the basic and quadratic tests below.
+
+\begin{equation*}
+\begin{array}{c|rrrrrr}(k,\ell)&(4,6)&(5,7)&(4,7)&(4,8)&(4,9)&(4,10)\\ \hline \tau&0&0&1/4&19/50&3/5&1\\ \ell\beta&1&1&1&11/20&3/4&1\\ \mathrm{basic}&67&105&107&153&178&180\\ \mathrm{quadratic}&7&8&10&16&17&10\end{array}
+\end{equation*}
+We prove $Q_v\le D_dt$ on $X$, using $D_d=(1+\tau)Gd-\tau$ as in Section 5. In all six tests, $0<G<1$ and $\beta(1+2h)\le1$. If $D_d\ge\ell h$, use $Q_v\le\ell hAt$. Since $D_d$ increases with $d$, the remaining degrees form a finite set. Define $A_* =d(1-G)/(k-Gd)$ if $d<k$ and $A_*=1$ otherwise. Then $0<A\le A_*$ on $X$. The verifier first checks $D_d\ge\ell\beta h A_*$, which settles $m=0$.
+
+\heading{8.1\enspace Basic test on an interval}
+For each $1\le m<\ell$, cover $0\le A\le\min(A_*,1-m/\ell)$ by closed intervals $[L,U]$. For every positive $P$ on an incident long edge, its share in the sum in (27) is bounded by $P$ and by $u(1-\beta-\beta u)$. For $P\le u$ use $\Phi(P)\le\Phi(u)$ by monotonicity on $[0,h]$. For $P\ge u$ use $R\ge P$. Thus the interval passes if
+
+\begin{equation*}
+\resizebox{.90\linewidth}{!}{$\displaystyle N:=(D_d-\ell\beta hU)(1-U)\ \ge\ \min\{mhU(1-\beta-\beta hU),W\},\quad W=\ell(1-L)-m.$}\tag{37}
+\end{equation*}
+Otherwise let $T=N/(mhU)$. It suffices to show $\Phi(P)-KJ_f\le TR$ for every positive $P$, since $muT\le N$. Only the following interval needs inspection.
+
+\begin{equation*}
+j=\frac{ThL}{1-\beta}\ \le\ P\ \le\ b=\min\{W,(1-\beta-T)/\beta\}.\tag{38}
+\end{equation*}
+Indeed $P\le W$. For $P\le j$ use $\Phi(P)\le(1-\beta)P\le Tu$, and for $P\ge(1-\beta-T)/\beta$ use $\Phi(P)\le TP$. If $b\le j$ the basic test succeeds.
+
+\heading{8.2\enspace Quadratic test}
+Choose an incident short edge $e$ with $x_e\ge A/d$. Put
+
+\begin{equation*}
+\resizebox{.90\linewidth}{!}{$\displaystyle C_0=\frac{\ell pL}{(\ell-1)qd},\quad Z=1-\frac{q(1-kL/d)}G,\quad E=\max_{r\in\{L,U\}}\frac{(k-1)p}{k}(1-kr/d-G(1-r)).$}\tag{39}
+\end{equation*}
+By (22), $\delta_e\le E$, and by (28) the outside mass is at least $Z-pR/h$. We check $q(1+j)/\ell\ge E$ and $Z\ge p(b+C_0)/h$. Finally we check these two quadratic inequalities on the entire interval (38).
+
+\begin{equation*}
+\begin{aligned}T(P+C_0)-\Phi(P)&\ge0,\\ TP-\Phi(P)+K\left(q(1+P)/\ell-E\right)\left(Z-pP/h\right)&\ge0.\end{aligned}\tag{40}
+\end{equation*}
+The first handles $R\ge P+C_0$. For $P\le R<P+C_0$ we have $\delta_f<z_e$ by (22). Use (29) with the nonnegative factors $q(1+P)/\ell-E$ and $Z-pR/h$. The resulting lower bound on $TR-\Phi(P)+KJ_f$ is affine in $R$. At $R=P$ it is the second expression of (40), and at $R=P+C_0$ it is at least the first. The check at $b+C_0$ guarantees the sign at the latter endpoint even though eligibility need not hold there.
+
+A quadratic is tested at its endpoints and also at its stationary point if convex and the point is internal. The verifier bisects any unaccepted interval and requires both halves to pass. The table reports a complete cover. Thus (27) and (23) give $S<0$.
+
+\heading{Conclusion of Theorem 1.2}
+Section 5 covers adjacent sizes, sufficiently separated sizes, and the six direct tests. Section 7 covers $k\ge\max(6,\Delta^2)$ for $\Delta\ge2$. With Section 8 this includes every gap of two. For $k=4$, the three ranges $\ell=5$, $6\le\ell\le10$, and $\ell\ge11$ are covered by Sections 5, 8, and 5 respectively. For $k=2,3$ all sizes are covered by Section 5.
+
+\chaptertitle{9\enspace Verification and scope}
+Both programs use only Python's standard library. Run \texttt{python verify\_pairs.py} and \texttt{python verify\_rank4.py} with Python 3.10 or later. The programs operate on integers and exact rational numbers. A failed interval at the depth limit raises an exception. No unresolved interval can be accepted by the depth rule.
+
+\heading{9.1\enspace Pair tests}
+The procedure \texttt{pair} loops over degrees until $D_d\ge\ell h$, then over every positive count below the long edge size at each retained degree. Its routine \texttt{above} tests (40). To provide additional cross-checks of Section 7 the script includes $6\le k\le50$, $\ell=k+2$, $\tau=0$, $\beta=1/\ell$. The 51 exchange tests including these redundant cases used 74,831 basic and 3,623 quadratic intervals in total. Only the six columns in Section 8 are needed in the proof.
+
+\heading{9.2\enspace Rank-four tests}
+The procedure \texttt{run} takes a Cartesian product of closed intervals. A failed test is retried on both halves of a longest coordinate. All bounds are outward bounds obtained by monotonicity, affine endpoint evaluation or the positive-part operation. We detail the coverage because the variables are continuous and the degree of a vertex is not bounded.
+
+At vertices, $F$ is nondecreasing in each argument by (12). On $c\in[l,r]$ the check \texttt{x2} uses $F(r,14(1-l)/9)$. The check \texttt{x1} sets $\bar a=2/9-11l/39$ and uses $h\le14\bar a/9+11(1-l-\bar a)/21$, $b\ge1-r-\bar a$ and $U\le5\bar a/6-11l/26$. The domains for \texttt{x2} and \texttt{x1} are $[1/4,1]$ and $[1/4,26/33]$. For \texttt{y1} and \texttt{ymany} the domains of $b$ are $[0,15/67]$ and $[0,3/4]$. On $b\in[l,r]$ use $F(1-l,11r/21)$ above and the smallest possible $B,B'$ below. In (15) use $l$ for the positive coefficient of $b$ as well.
+
+For (16), enumerate all multisets of vertex types, using symmetry within $X$ and $Y$. Every $Y$ vertex has one of three types. Either $n=1$ with $b=y$, or $n\ge2$ with $b$ in one of $[0,3/4]$ and $[3/4,1]$. The latter two ranges may both include the boundary, where the first test covers the actual formula. Start $y$ in $[0,1]$. To enforce $b\ge y$, raise each independent lower endpoint for $b$ to at least the lower endpoint for $y$. Use the smallest $B$, largest $b$, and an upper bound on $H$ from (14) separately. This gives a lower bound on $\sum_Y B$ and upper bounds on $W$ and $\sum_Y H$.
+
+In \texttt{without\_exchange}, the three $X$ types are those of Section 4.4. Discard a box if its lower bound on $3y-1+\sum_Y B$ is at least the upper bound on $\sum_X U$. Otherwise bound $(3-\sum_X\pi)y$ by its larger endpoint value using the lower prices. In \texttt{with\_exchange} start $a$ in $[0,2/9]$ for $d=1$ and $[0,1]$ for $d=2,3$. Tighten by $a+y\le1$. Discard infeasible boxes using $E\le0$ in (17). When the left side of (16) may be positive, require the upper bound on $E$ to be strictly below the lower bound on $2a/(3d)$. Use the maximum of $D$ and minimum of $M_0$ over the two endpoints of $a$, taking the lower endpoint of $y$ and the upper bound on $W$ in (18).
+
+The four vertex tests together accepted 60 boxes. For two and three $X$ vertices the counts were 85 and 13. For a single $X$ vertex in the degree classes $d\ge4,3,2,1$ the counts were 20, 399, 2,156 and 1,690. This totals 4,423 terminal boxes.
+
+\heading{9.3\enspace Limitations}
+The pair $\{5,8\}$ lies outside Theorem 1.2. The proofs do not address arbitrary mixtures of three or more sizes at rank five or higher. The finite certificates check specified inequalities and do not constitute a formalization of the reductions in a proof assistant.
+
+\noindent\textbf{Status and use of AI.} This preprint has not undergone peer review. OpenAI Codex assisted
+with checking proof steps and references, editing the English text, and revising and testing the
+verification code for this version.
+
+\chaptertitle{References}
+\noindent [1] Z. F\"uredi, J. Kahn and P. D. Seymour. On the fractional matching polytope of a hypergraph. Combinatorica 13 (1993), 167--180.
+
+\noindent [2] N. Bansal and D. G. Harris. Some remarks on hypergraph matching and the F\"uredi--Kahn--Seymour conjecture. Random Structures \& Algorithms 62 (2023), 52--67. DOI 10.1002/rsa.21086. Author manuscript arXiv:2011.07097v3.
+
+\end{document}
